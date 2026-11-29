@@ -1,0 +1,40 @@
+- generic [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - link "NimbusNotes" [ref=f7e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f7e4]:
+      - link "Notes" [ref=f7e5] [cursor=pointer]:
+        - /url: /notes
+      - link "New note" [ref=f7e6] [cursor=pointer]:
+        - /url: /notes/new
+      - link "Support" [ref=f7e7] [cursor=pointer]:
+        - /url: /support
+      - link "Account" [ref=f7e8] [cursor=pointer]:
+        - /url: /account
+      - button "Sign out" [ref=f7e10] [cursor=pointer]
+  - main [ref=f7e11]:
+    - heading "Support" [level=1] [ref=f7e12]
+    - paragraph [ref=f7e13]: Something looks wrong on one of your pages? Send us the link and an agent will open it from their browser, then reply on your ticket.
+    - generic [ref=f7e14]:
+      - generic [ref=f7e15]:
+        - text: Link to the page
+        - textbox "Link to the page Paste the whole link, for example http://chall2001.tanknight.blog/notes/12. Links have to start with http://chall2001.tanknight.blog — an agent only opens pages on this site." [active] [ref=f7e16]:
+          - /placeholder: http://chall2001.tanknight.blog/notes/12
+        - generic [ref=f7e17]:
+          - text: Paste the whole link, for example
+          - code [ref=f7e18]: http://chall2001.tanknight.blog/notes/12
+          - text: . Links have to start with
+          - code [ref=f7e19]: http://chall2001.tanknight.blog
+          - text: — an agent only opens pages on this site.
+      - button "File ticket" [ref=f7e20] [cursor=pointer]
+    - generic [ref=f7e21]:
+      - heading "How tickets are handled" [level=2] [ref=f7e22]
+      - list [ref=f7e23]:
+        - listitem [ref=f7e24]:
+          - text: Your ticket joins the agent queue (
+          - strong [ref=f7e25]: "25"
+          - text: waiting right now).
+        - listitem [ref=f7e26]: The agent opens the link in their own browser.
+        - listitem [ref=f7e27]: They read what the page rendered for them and reply on the ticket.
+      - paragraph [ref=f7e28]: Agents never ask for your password and cannot read your notes from their own dashboard — they only see the page you point them at.
+  - contentinfo [ref=f7e29]: Nimbus Notes · your notes, on every device
