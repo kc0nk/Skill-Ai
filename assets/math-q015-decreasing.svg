@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-labelledby="title desc">
+  <title id="title">Grafik fungsi kubik</title>
+  <desc id="desc">Bagian kurva menurun ditandai antara x sama dengan minus empat dan minus dua.</desc>
+  <rect width="560" height="340" rx="8" fill="#fff"/>
+  <rect x="125" y="50" width="100" height="235" fill="#e77845" opacity=".1"/>
+  <g stroke="#e4e9e3" stroke-width="1"><path d="M75 60H500M75 105H500M75 150H500M75 195H500M75 240H500M75 285H500"/><path d="M75 55V290M125 55V290M175 55V290M225 55V290M275 55V290M325 55V290M375 55V290M425 55V290M475 55V290"/></g>
+  <g stroke="#75817b" stroke-width="1.5"><path d="M75 150H510M275 55V290"/></g>
+  <path d="M75 61 C105 68 120 90 125 142 C130 184 142 201 175 208 C200 214 215 210 225 202 C260 170 280 96 325 73 C375 48 425 79 475 137" fill="none" stroke="#176d52" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="125" cy="142" r="5" fill="#e77845"/><circle cx="225" cy="202" r="5" fill="#e77845"/>
+  <g fill="#17231f" font-family="sans-serif" font-size="13"><text x="125" y="315" text-anchor="middle">-4</text><text x="225" y="315" text-anchor="middle">-2</text><text x="510" y="145">x</text><text x="284" y="67">y</text><text x="133" y="35" fill="#b34f26">Interval menurun</text></g>
+</svg>

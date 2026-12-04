@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="title desc">
+  <title id="title">Daerah layak kendala program linear</title>
+  <desc id="desc">Daerah layak untuk kendala 1 kurang dari atau sama dengan x tambah y kurang dari atau sama dengan 2, 0 sampai 1 untuk x, y dikurangi x paling besar 1,5, dan y tidak negatif.</desc>
+  <rect width="560" height="360" rx="8" fill="#fff"/>
+  <g stroke="#e4e9e3" stroke-width="1"><path d="M90 60V290M170 60V290M250 60V290M330 60V290M410 60V290M490 60V290"/><path d="M90 60H490M90 110H490M90 160H490M90 210H490M90 260H490"/></g>
+  <g stroke="#17231f" stroke-width="2"><path d="M90 260H500M90 290V50"/></g>
+  <path d="M90 210L90 185L110 172.5L170 210L170 260Z" fill="#176d52" opacity=".2" stroke="#176d52" stroke-width="3"/>
+  <path d="M90 210L90 185L110 172.5L170 210L170 260Z" fill="none" stroke="#176d52" stroke-width="3"/>
+  <circle cx="170" cy="210" r="6" fill="#e77845" stroke="#fff" stroke-width="2"/>
+  <g fill="#17231f" font-family="sans-serif" font-size="13"><text x="505" y="264">x</text><text x="96" y="48">y</text><text x="180" y="205" fill="#e77845">(1,1): nilai 16</text><text x="320" y="320" fill="#75817b">Daerah berwarna memenuhi semua kendala.</text></g>
+</svg>

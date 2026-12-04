@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-labelledby="title desc">
+  <title id="title">Segitiga KLM</title>
+  <desc id="desc">Segitiga siku-siku di M, sudut K 30 derajat, sudut L 60 derajat, dan KL 20 sentimeter.</desc>
+  <rect width="560" height="340" rx="8" fill="#fff"/>
+  <path d="M90 265L500 265L398 87.5Z" fill="#e7f2eb" stroke="#176d52" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M385 95L392.5 108L405.5 100.5" fill="none" stroke="#e77845" stroke-width="3"/>
+  <path d="M130 265A40 40 0 0 0 124.6 245M460 265A42 42 0 0 1 479 229" fill="none" stroke="#e77845" stroke-width="3"/>
+  <g fill="#17231f" font-family="sans-serif" font-size="16" font-weight="700"><text x="72" y="282">K (30 deg)</text><text x="473" y="282">L (60 deg)</text><text x="400" y="78">M (90 deg)</text></g>
+  <text x="250" y="294" fill="#176d52" font-family="sans-serif" font-size="15" font-weight="700">KL = 20 cm</text>
+  <text x="356" y="188" fill="#e77845" font-family="sans-serif" font-size="14">LM = ?</text>
+</svg>

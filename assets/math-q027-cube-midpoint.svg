@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubus dan titik tengah P</title>
+  <desc id="desc">Kubus ABCD.EFGH dengan P sebagai titik tengah rusuk FG dan ruas AP ditandai.</desc>
+  <rect width="560" height="360" rx="8" fill="#fff"/>
+  <g fill="none" stroke="#75817b" stroke-width="3" stroke-linejoin="round">
+    <path d="M145 125H295V275H145Z M220 55H370V205H220Z M145 125L220 55 M295 125L370 55 M295 275L370 205 M145 275L220 205"/>
+  </g>
+  <path d="M145 125L370 130" stroke="#e77845" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="370" cy="130" r="7" fill="#e77845" stroke="#fff" stroke-width="2"/>
+  <g fill="#17231f" font-family="sans-serif" font-size="15" font-weight="700"><text x="128" y="122">A</text><text x="298" y="122">B</text><text x="298" y="294">C</text><text x="126" y="294">D</text><text x="203" y="48">E</text><text x="375" y="52">F</text><text x="375" y="222">G</text><text x="202" y="223">H</text><text x="378" y="132" fill="#e77845">P</text></g>
+  <text x="170" y="328" fill="#75817b" font-family="sans-serif" font-size="13">P adalah titik tengah FG; garis oranye menunjukkan AP.</text>
+</svg>

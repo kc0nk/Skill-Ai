@@ -157,6 +157,14 @@
     function escapeHtml(value) {
       return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
     }
+    function typesetMath(root = document.getElementById('pageContent')) {
+      if (!root || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(root, {
+        delimiters: [{ left: '$', right: '$', display: false }],
+        throwOnError: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      });
+    }
     function questionBankSize(subjectId) {
       return BANK_SIZE + getCustomQuestions().filter(question => question.subjectId === subjectId).length;
     }
@@ -332,7 +340,7 @@
         <div class="question-manager-layout"><section class="question-form-panel"><h2>Tambah soal pilihan ganda</h2><form id="questionForm">
           <label class="field-label" for="questionSubject">Mata pelajaran</label><select class="field" id="questionSubject" name="subjectId">${SUBJECTS.map(subject => `<option value="${subject.id}">${subject.title}</option>`).join('')}</select>
           <label class="field-label" for="questionTimeLimit">Waktu seluruh materi (menit)</label><input class="field" id="questionTimeLimit" name="timeLimit" type="number" min="1" max="480" step="1" placeholder="Atur waktu" required><div class="field-hint">Waktu ini berlaku untuk seluruh soal pada mata pelajaran terpilih.</div>
-          <label class="field-label" for="questionPrompt">Pertanyaan</label><textarea class="field question-textarea" id="questionPrompt" name="prompt" required maxlength="1000" placeholder="Tulis pertanyaan"></textarea>
+          <label class="field-label" for="questionPrompt">Pertanyaan</label><textarea class="field question-textarea" id="questionPrompt" name="prompt" required maxlength="1000" placeholder="Tulis pertanyaan"></textarea><div class="field-hint">Untuk rumus, apit dengan tanda $...$, contoh $x^2$ atau $\frac{1}{2}$.</div>
           <label class="field-label" for="questionImage">Gambar soal (opsional)</label><input class="field file-field" id="questionImage" name="image" type="file" accept="image/*"><div class="field-hint" id="imageHint">Gambar akan diperkecil saat disimpan.</div>
           <div class="field-label">Pilihan jawaban dan kunci</div><div class="answer-edit-list">${LETTERS.map((letter, index) => `<div class="answer-edit-row"><label class="answer-key"><input type="radio" name="correctAnswer" value="${index}" required><span>${letter}</span></label><input class="field" name="choice${index}" required maxlength="300" aria-label="Pilihan ${letter}" placeholder="Jawaban ${letter}"></div>`).join('')}</div>
           <label class="field-label" for="questionExplanation">Pembahasan (opsional)</label><textarea class="field question-textarea explanation-textarea" id="questionExplanation" name="explanation" maxlength="1000" placeholder="Pembahasan singkat untuk hasil peserta"></textarea>
@@ -396,6 +404,7 @@
       document.getElementById('customQuestionCount').textContent = `${questions.length} soal`;
       document.getElementById('customQuestionList').innerHTML = questions.length ? questions.map(question => `
         <article class="managed-question"><div class="managed-question-copy"><div class="question-topic">${SUBJECTS.find(subject => subject.id === question.subjectId)?.title || ''}</div><h3>${escapeHtml(question.prompt)}</h3>${question.image ? `<img class="question-image managed-image" src="${escapeHtml(question.image)}" alt="Gambar soal">` : ''}<div class="managed-options">${question.choices.map((choice, index) => `<span class="${index === question.answer ? 'correct-option' : ''}">${LETTERS[index]}. ${escapeHtml(choice)}</span>`).join('')}</div></div><button class="detail-btn delete-question" data-delete-question="${escapeHtml(question.id)}" type="button" aria-label="Hapus soal">Hapus</button></article>`).join('') : '<div class="empty-state">Belum ada soal tambahan untuk mata pelajaran ini.</div>';
+      typesetMath(document.getElementById('customQuestionList'));
       document.querySelectorAll('[data-delete-question]').forEach(button => button.addEventListener('click', async () => {
         try {
           await deleteCustomQuestionFromApi(button.dataset.deleteQuestion);
@@ -482,6 +491,7 @@
         <section class="question-panel"><div class="question-topic">${subject.title} · Pertanyaan ${current + 1}</div><h2>${escapeHtml(question.prompt)}</h2>${question.image ? `<img class="question-image" src="${escapeHtml(question.image)}" alt="Gambar soal">` : ''}<div class="option-list">${question.choices.map((choice, index) => `<button class="option ${answers[current] === index ? 'selected' : ''}" data-option="${index}"><span class="option-letter">${LETTERS[index]}</span><span>${escapeHtml(choice)}</span></button>`).join('')}</div></section>
         <div class="quiz-actions"><button class="primary-btn" id="nextQuestion">${current === questions.length - 1 ? 'Selesai & kirim' : 'Soal berikutnya →'}</button></div></div>
         <aside class="quiz-aside"><h3>Progres soal</h3><div class="question-numbers">${questions.map((_, index) => `<button class="q-number ${answers[index] !== null ? 'done' : ''} ${index === current ? 'current' : ''}" type="button" data-question-index="${index}" aria-label="Soal ${index + 1}, ${answers[index] === null ? 'belum dijawab' : 'sudah dijawab'}" aria-current="${index === current ? 'step' : 'false'}" title="${answers[index] === null ? 'Belum dijawab' : 'Sudah dijawab'}">${index + 1}</button>`).join('')}</div><p class="aside-help">Pilih nomor untuk lompat ke soal. Soal yang belum dijawab tetap kosong dan dinilai nol.</p></aside></div>`;
+      typesetMath();
       document.querySelectorAll('[data-option]').forEach(button => button.addEventListener('click', () => { answers[current] = Number(button.dataset.option); renderQuiz(); }));
       document.querySelectorAll('[data-question-index]').forEach(button => button.addEventListener('click', () => {
         activeQuiz.current = Number(button.dataset.questionIndex);
@@ -531,6 +541,7 @@
           const selectedAnswer = response.selected === null ? 'Belum dijawab' : `${LETTERS[response.selected]}. ${response.choices[response.selected]}`;
           return `<article class="review-item ${isCorrect ? 'correct' : 'incorrect'}"><div class="review-q">${index + 1}. ${escapeHtml(response.prompt)}</div>${response.image ? `<img class="question-image review-image" src="${escapeHtml(response.image)}" alt="Gambar soal">` : ''}<div class="review-answer">Jawabanmu: ${escapeHtml(selectedAnswer)} · Kunci: ${LETTERS[response.answer]}. ${escapeHtml(response.choices[response.answer])}<br>${escapeHtml(response.explanation)}</div></article>`;
         }).join('')}</div><button class="primary-btn" id="againBtn">Latihan lagi</button> <button class="secondary-btn" id="homeBtn">Kembali ke beranda</button></section>`;
+      typesetMath();
       document.getElementById('againBtn').addEventListener('click', () => openSubject(record.subjectId));
       document.getElementById('homeBtn').addEventListener('click', showHome);
     }
@@ -614,6 +625,7 @@
         const selectedAnswer = response.selected === null ? 'Belum dijawab' : `${LETTERS[response.selected]}. ${response.choices[response.selected]}`;
         return `<article class="review-item ${response.selected === response.answer ? 'correct' : 'incorrect'}"><div class="review-q">${index + 1}. ${escapeHtml(response.prompt)}</div>${response.image ? `<img class="question-image review-image" src="${escapeHtml(response.image)}" alt="Gambar soal">` : ''}<div class="review-answer">Jawaban: ${escapeHtml(selectedAnswer)} · Kunci: ${LETTERS[response.answer]}. ${escapeHtml(response.choices[response.answer])}<br>${escapeHtml(response.explanation)}</div></article>`;
       }).join('')}</div></section>`;
+      typesetMath(target);
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function showToast(message) {

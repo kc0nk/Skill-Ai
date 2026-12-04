@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-labelledby="title desc">
+  <title id="title">Karton untuk kotak tanpa tutup</title>
+  <desc id="desc">Karton persegi panjang 40 kali 25 sentimeter dengan persegi sisi x dipotong di setiap sudut.</desc>
+  <rect width="560" height="340" rx="8" fill="#fff"/>
+  <rect x="105" y="65" width="350" height="220" fill="#f2f4ef" stroke="#176d52" stroke-width="4"/>
+  <g fill="#f7d8c8" stroke="#e77845" stroke-width="3">
+    <rect x="105" y="65" width="55" height="55"/><rect x="400" y="65" width="55" height="55"/>
+    <rect x="105" y="230" width="55" height="55"/><rect x="400" y="230" width="55" height="55"/>
+  </g>
+  <g stroke="#75817b" stroke-width="2" stroke-dasharray="7 6"><path d="M160 65V285M400 65V285M105 120H455M105 230H455"/></g>
+  <g fill="#17231f" font-family="sans-serif" font-size="15" font-weight="700"><text x="124" y="98">x</text><text x="419" y="98">x</text><text x="267" y="54">40 cm</text><text x="465" y="180">25 cm</text></g>
+  <text x="120" y="320" fill="#75817b" font-family="sans-serif" font-size="13">Potong persegi sisi x pada tiap sudut, lalu lipat sisi-sisinya.</text>
+</svg>

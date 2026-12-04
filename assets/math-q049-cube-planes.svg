@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 370" role="img" aria-labelledby="title desc">
+  <title id="title">Dua bidang pada kubus</title>
+  <desc id="desc">Kubus ABCD.EFGH dengan bidang DEG berwarna hijau dan bidang BEG berwarna jingga.</desc>
+  <rect width="560" height="370" rx="8" fill="#fff"/>
+  <path d="M150 290L225 70L375 220Z" fill="#176d52" opacity=".28"/>
+  <path d="M300 140L225 70L375 220Z" fill="#e77845" opacity=".28"/>
+  <g fill="none" stroke="#53615a" stroke-width="3" stroke-linejoin="round">
+    <path d="M150 140H300V290H150Z M225 70H375V220H225Z M150 140L225 70 M300 140L375 70 M300 290L375 220 M150 290L225 220"/>
+  </g>
+  <path d="M150 290L225 70L375 220Z M300 140L225 70L375 220Z" fill="none" stroke="#176d52" stroke-width="3.5"/>
+  <path d="M225 70L375 220" fill="none" stroke="#e77845" stroke-width="4" stroke-dasharray="8 5"/>
+  <g fill="#17231f" font-family="sans-serif" font-size="15" font-weight="700"><text x="132" y="137">A</text><text x="302" y="137">B</text><text x="302" y="310">C</text><text x="131" y="310">D</text><text x="208" y="62">E</text><text x="380" y="65">F</text><text x="380" y="238">G</text><text x="208" y="239">H</text></g>
+  <g font-family="sans-serif" font-size="13"><text x="48" y="333" fill="#176d52">Bidang DEG</text><text x="142" y="333" fill="#e77845">Bidang BEG</text><text x="260" y="333" fill="#75817b">Irisan kedua bidang: EG</text></g>
+</svg>

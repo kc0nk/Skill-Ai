@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kerangka kubus</title>
+  <desc id="desc">Kubus dengan dua belas rusuk sama panjang.</desc>
+  <rect width="560" height="360" rx="8" fill="#fff"/>
+  <g fill="#e7f2eb" stroke="none"><path d="M175 125L305 125L370 65L240 65Z"/><path d="M305 125L370 65L370 205L305 265Z"/><path d="M175 125L305 125L305 265L175 265Z"/></g>
+  <g fill="none" stroke="#176d52" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M175 125H305V265H175Z M240 65H370V205H240Z M175 125L240 65 M305 125L370 65 M305 265L370 205 M175 265L240 205"/>
+  </g>
+  <g fill="#17231f" font-family="sans-serif" font-size="15" font-weight="700"><text x="158" y="121">A</text><text x="308" y="121">B</text><text x="309" y="284">C</text><text x="155" y="284">D</text><text x="224" y="58">E</text><text x="375" y="62">F</text><text x="375" y="220">G</text><text x="222" y="219">H</text></g>
+  <g fill="#e77845" font-family="sans-serif" font-size="16" font-weight="700"><text x="196" y="285">8 cm per rusuk</text></g>
+  <text x="35" y="330" fill="#75817b" font-family="sans-serif" font-size="13">Kerangka terdiri dari 12 rusuk.</text>
+</svg>
