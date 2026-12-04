@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4ef">
+  <title>Ruang Uji | Latihan Akademik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+
+
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-form-side">
+      <form class="login-form" id="loginForm">
+        <div class="brand"><span class="brand-mark">R</span><span>Rahasia</span></div>
+        <h1>Siapkan diri.<br>Uji kemampuan.</h1>
+        <p>Ruang latihan akademik untuk membangun pemahaman, satu soal dalam satu waktu.</p>
+        <label class="field-label" for="username">Nama pengguna</label>
+        <input class="field" id="username" name="username" autocomplete="username" placeholder="Masukkan nama pengguna" required>
+        <label class="field-label" for="password">Kata sandi</label>
+        <input class="field" id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+        <button class="primary-btn login-btn" type="submit">Masuk ke ruang uji <span aria-hidden="true">→</span></button>
+        <div class="login-error" id="loginError" role="status"></div>
+      </form>
+    </div>
+    <div class="login-image-side" aria-label="Suasana belajar bersama">
+      <img src="assets/akmil-pendidikan-dasar.jpg" alt="Taruna Akademi Militer melaksanakan pendidikan dasar">
+      <div class="image-copy"><p>Soal Rahasia Akademi Militer</p></div>
+    </div>
+  </section>
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">R</span><span>Rahasia</span></div>
+      <div class="nav-label">Ruang belajar</div><nav class="nav-list" id="navList"></nav>
+      <div class="side-bottom"><div class="account-row"><div class="avatar" id="accountAvatar">R</div><div><div class="account-name" id="accountName">Pengguna</div><div class="account-role" id="accountRole">Siswa</div></div><button class="logout-btn" id="logoutBtn" title="Keluar" aria-label="Keluar">↪</button></div></div>
+    </aside>
+    <main class="main-area"><header class="topbar"><div class="topbar-left"><span>Ruang Uji</span><span>/</span><strong id="breadcrumb">Beranda</strong></div><div class="topbar-right" id="topbarUser"></div></header><div class="content" id="pageContent"></div></main>
+    <div class="student-watermark hidden" id="studentWatermark" aria-hidden="true"></div>
+  </div>
+  <div id="toastRoot" aria-live="polite"></div>
+  <script src="app.js?v=20261204-2" defer></script>
+</body>
+</html>
